@@ -1,4 +1,18 @@
 /* Responsive refinements for narrow phones and small tablets. */
+.brand-logo {
+  border-radius: 8px;
+  background: #fff;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
 @media (min-width: 681px) and (max-width: 900px) {
   .hero-grid {
     grid-template-columns: 1fr .82fr;
@@ -353,5 +367,156 @@
   .mobile-bar > a {
     padding-inline: 9px;
     font-size: 10px;
+  }
+}
+
+.global-work-section {
+  padding: 82px 0;
+  background: #edf3ec;
+}
+
+.global-work-layout {
+  display: grid;
+  grid-template-columns: 1fr .82fr;
+  align-items: center;
+  gap: 76px;
+}
+
+.global-work-copy h2 {
+  max-width: 620px;
+  margin: 18px 0;
+  color: #173127;
+  font: 800 clamp(36px, 4.2vw, 50px)/1.12 var(--display);
+  letter-spacing: -2px;
+}
+
+.global-work-copy h2 em {
+  color: #00a961;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.global-work-copy > p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.global-work-benefits {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.global-work-benefits span {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: #294636;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.global-work-benefits b {
+  color: #159458;
+  font: 800 11px var(--display);
+}
+
+.global-guide-card {
+  padding: 30px;
+  border: 1px solid #dfe8df;
+  background: #fff;
+  box-shadow: 0 16px 42px #1731270b;
+}
+
+.global-guide-label {
+  color: #218052;
+  font: 800 10px var(--display);
+  letter-spacing: 1.5px;
+}
+
+.global-guide-card h3 {
+  margin: 13px 0 10px;
+  color: #173127;
+  font: 800 23px/1.25 var(--display);
+  letter-spacing: -.6px;
+}
+
+.global-guide-card p {
+  margin: 0 0 21px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.global-guide-card .button {
+  width: 100%;
+  min-height: 48px;
+  text-align: center;
+}
+
+.global-guide-card > small {
+  display: block;
+  margin-top: 12px;
+  color: #78847c;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .global-work-layout {
+    gap: 34px;
+  }
+
+  .global-guide-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .global-work-section {
+    padding: 58px 0;
+  }
+
+  .global-work-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .global-work-copy h2 {
+    font-size: clamp(32px, 9vw, 38px);
+    letter-spacing: -1.4px;
+  }
+
+  .global-work-copy > p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .global-work-benefits {
+    gap: 11px;
+    margin-top: 19px;
+  }
+
+  .global-work-benefits span {
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .global-guide-card {
+    padding: 23px 19px;
+  }
+
+  .global-guide-card h3 {
+    font-size: 21px;
+  }
+
+  .global-guide-card p {
+    font-size: 14px;
   }
 }

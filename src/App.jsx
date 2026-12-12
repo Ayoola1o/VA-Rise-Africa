@@ -35,7 +35,7 @@ const faqs = [
 
 function Brand({ light = false }) {
   return <a className={'brand ' + (light ? 'brand-light' : '')} href="/#home" aria-label="VA-RISE Africa home">
-    <span className="brand-logo"><img src="/images/va-rise-cohort-flyer.png" alt="" /></span>
+    <span className="brand-logo"><img src="/variselogo.png" alt="" /></span>
     <span className="brand-name">VA-RISE <b>AFRICA</b><small>DIGITAL ACADEMY</small></span>
   </a>
 }
@@ -112,10 +112,32 @@ function App() {
           <div className="hero-actions"><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a><a className="plain-link" href="#courses">Explore the courses <span>↓</span></a></div>
           <div className="hero-facts"><span><b>4 weeks</b> · intensive</span><i /><span><b>₦10,000</b> · cohort fee</span><i /><span><b>Online + Akure</b></span></div>
         </div>
-        <div className="hero-visual"><div className="portrait-frame"><img src="/images/jesufemi-ogundare.png" alt="Jesufemi Ogundare, VA-RISE Africa founder and career coach" /></div><div className="hero-tag"><span className="tag-spark">✳</span><span>Practical learning.<br/><b>Real-world confidence.</b></span></div><div className="hero-side-label">YOUR REMOTE WORK JOURNEY STARTS HERE</div></div>
+        <div className="hero-visual"><div className="portrait-frame"><img src="/images/global-virtual-assistant.png" alt="Virtual assistant helping a customer through a headset" /></div><div className="hero-tag"><span className="tag-spark">✳</span><span>Practical learning.<br/><b>Real-world confidence.</b></span></div><div className="hero-side-label">YOUR REMOTE WORK JOURNEY STARTS HERE</div></div>
       </div><div className="hero-bottom container"><span>LEARN WITH PURPOSE</span><span className="hero-bottom-line"/><span>GROW WITH CONFIDENCE</span><span className="hero-bottom-line"/><span>RISE INTO YOUR NEXT ROLE</span></div></section>
 
       <section className="cohort-strip"><div className="container strip-inner"><div className="strip-date"><span className="calendar-icon">▦</span><span><small>NEXT COHORT STARTS</small><b>10 January 2027</b></span></div><div className="strip-divider"/><div className="strip-item"><small>PROGRAMME</small><b>4 weekends · Friday–Sunday · 8pm</b></div><div className="strip-divider"/><div className="strip-item"><small>COHORT FEE</small><b>₦10,000 <span className="old-price">₦15,000</span></b></div><a href={applyPath} className="strip-link">Save my place <Arrow /></a></div></section>
+
+      <section className="global-work-section" aria-labelledby="global-work-title">
+        <div className="container global-work-layout">
+          <div className="global-work-copy">
+            <div className="eyebrow"><span className="eyebrow-line"/> YOUR SKILLS CAN TRAVEL</div>
+            <h2 id="global-work-title">Why work with <em>international teams?</em></h2>
+            <p>Remote work can help you serve businesses beyond your local area, build cross-cultural experience and grow a portfolio that shows what you can do. Companies value dependable support, clear communication and practical skills wherever their team is based.</p>
+            <div className="global-work-benefits">
+              <span><b>01</b> Reach more kinds of clients</span>
+              <span><b>02</b> Build experience across teams and time zones</span>
+              <span><b>03</b> Show your skills through real project work</span>
+            </div>
+          </div>
+          <aside className="global-guide-card" aria-label="Free global virtual assistant starter guide">
+            <span className="global-guide-label">FREE STARTER GUIDE</span>
+            <h3>Take your first steps toward global work.</h3>
+            <p>A practical guide to choosing a service, building proof of your skills and introducing yourself to international companies.</p>
+            <a className="button button-green" href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, I would like the free guide to getting started as a virtual assistant with international companies.')} target="_blank" rel="noreferrer">Get the free guide on WhatsApp <Arrow /></a>
+            <small>Message the academy and we’ll share the guide with you.</small>
+          </aside>
+        </div>
+      </section>
 
       <section className="section courses-section" id="courses"><div className="container"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR SPECIALISATION</div><h2>Choose your path.<br/><em>Learn by doing.</em></h2></div><p>Choose one area to focus on, then put your learning into practice through assignments, projects and mentorship.</p></div>
         <div className="course-grid">{courses.map(course => <article className="course-card" key={course.number}><div className="course-top"><span>{course.number}</span><span className="course-arrow">↗</span></div><h3>{course.title}</h3><p>{course.detail}</p><a href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, I am interested in ' + course.title + '. Please share details about the 10 January 2027 cohort.')} target="_blank" rel="noreferrer">Ask about this course <Arrow /></a></article>)}</div>

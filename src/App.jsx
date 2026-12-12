@@ -4,6 +4,14 @@ const whatsapp = 'https://wa.me/2349121751214'
 const academyEmail = 'variseafrica@gmail.com'
 const speakingEmail = 'femi4web3@gmail.com'
 const applyPath = '/apply'
+const paymentPath = '/payment'
+const coursesPath = '/courses'
+const whyPath = '/why-va-rise'
+const productsPath = '/digital-products'
+const coachPath = '/coach'
+const cohortStart = '15 January 2027'
+const cohortFee = '₦20,000'
+const paystackCheckoutUrl = import.meta.env.VITE_PAYSTACK_CHECKOUT_URL || ''
 
 const courses = [
   { number: '01', title: 'Executive & Administrative Assistance', detail: 'Help leaders and teams stay organised, prepared and one step ahead.' },
@@ -23,14 +31,14 @@ const benefits = [
 ]
 
 const faqs = [
-  ['When does the next cohort start?', 'The next cohort starts on 10 January 2027. The programme runs for four weekends.'],
+  ['When does the next cohort start?', `The next cohort starts on ${cohortStart}. The programme runs for four weekends.`],
   ['What courses can I choose from?', 'Choose one specialisation: Executive / Administrative Assistance, Customer Support or Project Management. Training also introduces skills and tools such as lead generation, CRM and remote work mastery.'],
   ['Can I attend from outside Akure?', 'Yes. Online classes are available from anywhere. Physical classes are held in Akure, Ondo State; message the academy to arrange an in-person seat.'],
   ['What time are classes?', 'Classes are scheduled Friday to Sunday at 8pm. Contact the academy for the detailed cohort timetable.'],
-  ['How much is tuition? Can I pay in instalments?', 'The flyer lists the cohort fee as ₦10,000. An instalment option is available; message the academy for payment instructions.'],
+  ['How much is tuition? Can I pay in instalments?', `Tuition for the next cohort is ${cohortFee}. Message the academy to ask about instalment options.`],
   ['Are scholarships available?', 'Two full scholarships are offered per cohort: one for a woman living with diabetes (proof required) and one for a single mother of at least two children. Contact the academy to ask about eligibility and applying.'],
   ['What if I miss a class?', 'Classes are recorded and sent to your email after each session. You keep access to recordings for your learning. Please do not transfer or resell them; they are VA-RISE intellectual property.'],
-  ['How do I apply?', 'Contact VA-RISE on WhatsApp or email to confirm availability, get payment details and reserve your place.'],
+  ['How do I apply?', 'Complete the online cohort form. You will then continue to the payment page, where you can contact the academy for Paystack checkout details.'],
 ]
 
 function Brand({ light = false }) {
@@ -42,31 +50,46 @@ function Brand({ light = false }) {
 
 function Arrow() { return <span aria-hidden="true">↗</span> }
 
+function SiteHeader({ compact = false }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  return <header className="site-header"><div className="container nav-row">
+    <Brand />
+    {compact ? <a className="plain-link" href="/#home">Back to the academy</a> : <>
+      <button className="nav-toggle" type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+        <span>{menuOpen ? 'Close' : 'Menu'}</span><span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
+      </button>
+      <nav id="site-navigation" className={menuOpen ? 'is-open' : ''} aria-label="Main navigation">
+        <a href={coursesPath}>Courses</a>
+        <a href={whyPath}>Why VA-RISE</a>
+        <a href={productsPath}>Digital Products</a>
+        <a href={coachPath}>Your coach</a>
+        <a className="nav-cta" href={applyPath}>Join the next cohort <Arrow /></a>
+      </nav>
+    </>}
+  </div></header>
+}
+
 function ApplyPage() {
+  const requestedCourse = new URLSearchParams(window.location.search).get('course')
+  const selectedCourse = courses.some(course => course.title === requestedCourse) ? requestedCourse : ''
+
   function handleSubmit(event) {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
-    const message = [
-      'Hello VA-RISE Africa, I would like to apply for the January 2027 cohort.',
-      `Name: ${formData.get('name')}`,
-      `Email: ${formData.get('email')}`,
-      `Phone: ${formData.get('phone')}`,
-      `Location: ${formData.get('location')}`,
-      `Course: ${formData.get('course')}`,
-      `Learning preference: ${formData.get('format')}`,
-    ].join('\n')
-    window.location.assign(`${whatsapp}?text=${encodeURIComponent(message)}`)
+    const application = Object.fromEntries(formData.entries())
+    sessionStorage.setItem('vaRiseApplication', JSON.stringify(application))
+    window.location.assign(paymentPath)
   }
 
   return <>
-    <header className="site-header"><div className="container nav-row"><Brand /><a className="plain-link" href="/#home">Back to the academy</a></div></header>
+    <SiteHeader compact />
     <main className="apply-page">
       <div className="apply-layout container">
         <section className="apply-intro">
-          <div className="eyebrow"><span className="eyebrow-line"/> JANUARY 2027 COHORT</div>
+          <div className="eyebrow"><span className="eyebrow-line"/> NEXT COHORT · {cohortStart.toUpperCase()}</div>
           <h1>Take the first step toward your <em>next opportunity.</em></h1>
           <p>Share a few details to start your application. We’ll send them to the VA-RISE team on WhatsApp so they can confirm availability and guide you through registration.</p>
-          <div className="apply-facts"><span><b>Starts</b> 10 January 2027</span><span><b>Tuition</b> ₦10,000</span><span><b>Format</b> Online or in person in Akure</span></div>
+          <div className="apply-facts"><span><b>Starts</b> {cohortStart}</span><span><b>Tuition</b> {cohortFee}</span><span><b>Format</b> Online or in person in Akure</span></div>
         </section>
         <form className="apply-form" onSubmit={handleSubmit}>
           <h2>Cohort application</h2>
@@ -80,7 +103,7 @@ function ApplyPage() {
           <label htmlFor="app-location">City and country</label>
           <input id="app-location" name="location" autoComplete="address-level2" required />
           <label htmlFor="app-course">Preferred specialisation</label>
-          <select id="app-course" name="course" defaultValue="" required>
+          <select id="app-course" name="course" defaultValue={selectedCourse} required>
             <option value="" disabled>Select a course</option>
             {courses.map(course => <option key={course.number}>{course.title}</option>)}
           </select>
@@ -89,8 +112,8 @@ function ApplyPage() {
             <option value="" disabled>Select a learning format</option>
             <option>Online</option><option>In person in Akure</option><option>Not sure yet</option>
           </select>
-          <button className="button button-green apply-submit" type="submit">Continue on WhatsApp <Arrow /></button>
-          <small>Your details are shared with the VA-RISE team only when you continue to WhatsApp.</small>
+          <button className="button button-green apply-submit" type="submit">Continue to payment <Arrow /></button>
+          <small>Your details are kept in this browser for the next step. You can choose to send them to the academy on WhatsApp from the payment page.</small>
         </form>
       </div>
     </main>
@@ -98,24 +121,183 @@ function ApplyPage() {
   </>
 }
 
+function PaymentPage() {
+  let application = null
+  try {
+    application = JSON.parse(sessionStorage.getItem('vaRiseApplication') || 'null')
+  } catch {
+    application = null
+  }
+
+  const message = [
+    application
+      ? `Hello VA-RISE Africa, I have completed the cohort registration form and would like to pay for the ${cohortStart} cohort.`
+      : `Hello VA-RISE Africa, I would like information about paying for the ${cohortStart} cohort.`,
+    application?.name ? `Name: ${application.name}` : null,
+    application?.email ? `Email: ${application.email}` : null,
+    application?.phone ? `Phone: ${application.phone}` : null,
+    application?.location ? `Location: ${application.location}` : null,
+    application?.course ? `Course: ${application.course}` : null,
+    application?.format ? `Learning preference: ${application.format}` : null,
+    `Tuition: ${cohortFee}`,
+  ].filter(Boolean).join('\n')
+  const whatsappPaymentUrl = `${whatsapp}?text=${encodeURIComponent(message)}`
+
+  return <>
+    <SiteHeader compact />
+    <main className="payment-page">
+      <div className="payment-layout container">
+        <section className="payment-intro">
+          <div className="eyebrow"><span className="eyebrow-line"/> REGISTRATION · {cohortStart.toUpperCase()}</div>
+          <h1>{application?.name ? `Thanks, ${application.name.split(' ')[0]}.` : 'Complete your application first.'}</h1>
+          <p>{application ? 'Your form is ready. Review the cohort details and continue to the Paystack checkout link from VA-RISE Africa.' : 'The cohort fee is shown below. Complete the short lead form to select your course and continue with registration.'}</p>
+          <div className="payment-summary">
+            <div><span>Next cohort</span><b>{cohortStart}</b></div>
+            <div><span>Selected course</span><b>{application?.course || 'Choose during application'}</b></div>
+            <div><span>Attendance</span><b>{application?.format || 'Online or in person in Akure'}</b></div>
+            <div className="payment-total"><span>Total tuition</span><b>{cohortFee}</b></div>
+          </div>
+        </section>
+        <section className="payment-card">
+          <span className="global-guide-label">COHORT PAYMENT</span>
+          <h2>Complete your cohort payment</h2>
+          <p>Use the Paystack checkout link supplied by VA-RISE Africa. Your registration details can be sent with your request so the team can match your payment to your application.</p>
+          {!application ? <a className="button button-green payment-button" href={applyPath}>Complete the cohort form <Arrow /></a> : paystackCheckoutUrl ? <a className="button button-green payment-button" href={paystackCheckoutUrl}>Pay {cohortFee} with Paystack <Arrow /></a> : <a className="button button-green payment-button" href={whatsappPaymentUrl} target="_blank" rel="noreferrer">Request your Paystack link <Arrow /></a>}
+          <small>{!application ? 'Your application details will be carried to this page after you submit the form.' : paystackCheckoutUrl ? 'You will be redirected to Paystack to complete payment.' : 'The Paystack link is not connected yet. This opens WhatsApp with your form details so you can request it from the academy.'}</small>
+        </section>
+      </div>
+    </main>
+    <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} VA-RISE Africa Digital Academy</span><a href={'mailto:' + academyEmail}>Contact the academy</a></div></footer>
+  </>
+}
+
+const digitalLearning = [
+  ['01', 'Lead Generation', 'Learn practical ways to find, qualify and organise potential clients for businesses.'],
+  ['02', 'CRM Tools', 'Explore how customer relationship tools help teams manage contacts and follow-ups.'],
+  ['03', 'Remote Work Mastery', 'Build communication, organisation and collaboration habits for remote teams.'],
+]
+
+function SimpleFooter() {
+  return <footer className="footer"><div className="container footer-top"><Brand light/><div className="footer-contact"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp · +234 912 175 1214</a><a href={'mailto:' + academyEmail}>{academyEmail}</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} VA-RISE Africa Digital Academy</span><a href="/#home">Back to home ↑</a></div></footer>
+}
+
+function CoursesPage() {
+  return <>
+    <SiteHeader />
+    <main className="directory-page">
+      <section className="directory-heading container">
+        <div className="eyebrow"><span className="eyebrow-line"/> VA-RISE AFRICA COURSES</div>
+        <h1>Choose a skill path.<br/><em>Build with practice.</em></h1>
+        <p>Explore the current virtual assistant specialisations and the additional digital skills covered by VA-RISE Africa.</p>
+      </section>
+      <section className="container catalog-section" aria-labelledby="specialisations-heading">
+        <div className="catalog-section-heading"><span className="eyebrow">COHORT SPECIALISATIONS</span><h2 id="specialisations-heading">Choose one course for the cohort.</h2></div>
+        <div className="catalog-grid">
+          {courses.map(course => <article className="catalog-card" key={course.number}>
+            <span className="catalog-number">{course.number} · SPECIALISATION</span>
+            <h3>{course.title}</h3>
+            <p>{course.detail}</p>
+            <a className="catalog-link" href={`${applyPath}?course=${encodeURIComponent(course.title)}`}>Apply for this course <Arrow /></a>
+          </article>)}
+        </div>
+      </section>
+      <section className="catalog-extra">
+        <div className="container catalog-extra-inner">
+          <div><span className="eyebrow">ALSO INCLUDED</span><h2>Digital skills for your day-to-day work.</h2><p>These topics complement the main specialisation. Visit Digital Products for additional learning options.</p></div>
+          <div className="catalog-tags">{digitalLearning.map(([number,title]) => <span key={number}>{title}</span>)}</div>
+          <a className="button button-green" href={productsPath}>Explore digital products <Arrow /></a>
+        </div>
+      </section>
+    </main>
+    <SimpleFooter />
+  </>
+}
+
+function WhyPage() {
+  return <>
+    <SiteHeader />
+    <main className="directory-page">
+      <section className="directory-heading container">
+        <div className="eyebrow"><span className="eyebrow-line"/> ABOUT VA-RISE AFRICA</div>
+        <h1>A platform for practical learning and <em>career growth.</em></h1>
+        <p>VA-RISE Africa Digital Academy helps learners build useful digital skills, practise them through projects and prepare for opportunities in a changing world of work.</p>
+      </section>
+      <section className="container platform-grid" aria-label="The VA-RISE learning experience">
+        {benefits.slice(0, 6).map(([number,title,detail]) => <article className="platform-card" key={number}><span>{number}</span><div><h2>{title}</h2><p>{detail}</p></div></article>)}
+      </section>
+      <section className="platform-story">
+        <div className="container platform-story-layout">
+          <div><span className="eyebrow">LEARNER EXPERIENCE</span><h2>Learning that can travel beyond the classroom.</h2><p>We value practical work, personal support and progress learners can put into action.</p></div>
+          <article className="story-card"><p>A VA-RISE learner shared that a friend at a company recommended them to train its customer service team on CRM tools.</p><div className="story-foot"><span className="anonymous-avatar">VA</span><span><b>VA-RISE learner</b><small>Name withheld at learner’s request</small></span><span className="story-tag">A SKILL IN ACTION</span></div><small className="story-context">Shared anonymously with permission; identifying details omitted.</small></article>
+        </div>
+      </section>
+    </main>
+    <SimpleFooter />
+  </>
+}
+
+function DigitalProductsPage() {
+  return <>
+    <SiteHeader />
+    <main className="directory-page">
+      <section className="directory-heading container">
+        <div className="eyebrow"><span className="eyebrow-line"/> LEARN BEYOND THE COHORT</div>
+        <h1>Digital products and <em>short courses.</em></h1>
+        <p>Explore additional learning from VA-RISE Africa in the practical skills that support virtual assistance and remote work.</p>
+      </section>
+      <section className="container catalog-section" aria-label="Additional digital learning">
+        <div className="catalog-grid product-grid">
+          {digitalLearning.map(([number,title,detail]) => <article className="catalog-card product-card" key={number}>
+            <span className="catalog-number">DIGITAL LEARNING · {number}</span>
+            <h2>{title}</h2>
+            <p>{detail}</p>
+            <a className="catalog-link" href={whatsapp + '?text=' + encodeURIComponent(`Hello VA-RISE Africa, please share details about your ${title} digital course or product.`)} target="_blank" rel="noreferrer">Ask about this course <Arrow /></a>
+          </article>)}
+        </div>
+      </section>
+      <section className="catalog-extra"><div className="container catalog-extra-inner"><div><span className="eyebrow">NEED HELP CHOOSING?</span><h2>We can help you find the right next step.</h2><p>Message the academy for current course availability, format and pricing.</p></div><a className="button button-green" href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, please share your current digital products and short course options.')} target="_blank" rel="noreferrer">Chat with VA-RISE <Arrow /></a></div></section>
+    </main>
+    <SimpleFooter />
+  </>
+}
+
+function CoachPage() {
+  return <>
+    <SiteHeader />
+    <main className="directory-page coach-page">
+      <section className="container coach-layout">
+        <div className="coach-image-wrap"><img src="/images/jesufemi-ogundare.png" alt="Jesufemi Ogundare, founder of VA-RISE Africa"/><div className="coach-photo-caption"><b>JESUFEMI OGUNDARE</b><span>FOUNDER · PROFESSIONAL CAREER COACH / TRAINER</span></div></div>
+        <div className="coach-content"><div className="eyebrow"><span className="eyebrow-line"/> MEET THE FOUNDER</div><h1>Guidance grounded in <em>doing the work.</em></h1><p className="coach-intro">Hello, I’m Jesufemi.</p><p>I’m a Project Manager and Growth Strategist for a US-based PropTech brand, and a Career Coach and founder at VA-RISE Africa. My work spans Executive Assistance, Digital Marketing, project management and growth strategy.</p><p>I built VA-RISE to help people move from learning skills to applying them with confidence — and pursuing opportunities in the changing world of work.</p><div className="coach-pill-row"><span>Project Manager</span><span>Growth Strategist</span><span>Career Coach</span></div><a className="button button-green" href={'mailto:' + speakingEmail + '?subject=' + encodeURIComponent('Invite Jesufemi to speak')}>Invite Jesufemi to speak <Arrow /></a></div>
+      </section>
+    </main>
+    <SimpleFooter />
+  </>
+}
+
 function App() {
   const [openFaq, setOpenFaq] = useState(null)
-  if (window.location.pathname.replace(/\/$/, '') === applyPath) return <ApplyPage />
+  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  if (path === applyPath) return <ApplyPage />
+  if (path === paymentPath) return <PaymentPage />
+  if (path === coursesPath) return <CoursesPage />
+  if (path === whyPath) return <WhyPage />
+  if (path === productsPath) return <DigitalProductsPage />
+  if (path === coachPath) return <CoachPage />
   return <>
-    <header className="site-header"><div className="container nav-row"><Brand /><nav aria-label="Main navigation"><a href="#courses">Courses</a><a href="#why-us">Why VA-RISE</a><a href="#coach">Your coach</a><a className="nav-cta" href={applyPath}>Join the next cohort <Arrow /></a></nav></div></header>
+    <SiteHeader />
 
     <main>
       <section className="hero" id="home"><div className="hero-grid">
-        <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> NEXT COHORT · 10 JANUARY 2027</div>
+        <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> NEXT COHORT · {cohortStart.toUpperCase()}</div>
           <h1>Become a skilled, confident &amp; <em>job-ready</em> Virtual Assistant.</h1>
           <p className="hero-lede">Build high-demand digital skills and practical experience in four weekends. Learn from home, grow your confidence and get ready to pursue remote opportunities.</p>
           <div className="hero-actions"><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a><a className="plain-link" href="#courses">Explore the courses <span>↓</span></a></div>
-          <div className="hero-facts"><span><b>4 weeks</b> · intensive</span><i /><span><b>₦10,000</b> · cohort fee</span><i /><span><b>Online + Akure</b></span></div>
+          <div className="hero-facts"><span><b>4 weeks</b> · intensive</span><i /><span><b>{cohortFee}</b> · cohort fee</span><i /><span><b>Online + Akure</b></span></div>
         </div>
         <div className="hero-visual"><div className="portrait-frame"><img src="/images/global-virtual-assistant.png" alt="Virtual assistant helping a customer through a headset" /></div><div className="hero-tag"><span className="tag-spark">✳</span><span>Practical learning.<br/><b>Real-world confidence.</b></span></div><div className="hero-side-label">YOUR REMOTE WORK JOURNEY STARTS HERE</div></div>
       </div><div className="hero-bottom container"><span>LEARN WITH PURPOSE</span><span className="hero-bottom-line"/><span>GROW WITH CONFIDENCE</span><span className="hero-bottom-line"/><span>RISE INTO YOUR NEXT ROLE</span></div></section>
 
-      <section className="cohort-strip"><div className="container strip-inner"><div className="strip-date"><span className="calendar-icon">▦</span><span><small>NEXT COHORT STARTS</small><b>10 January 2027</b></span></div><div className="strip-divider"/><div className="strip-item"><small>PROGRAMME</small><b>4 weekends · Friday–Sunday · 8pm</b></div><div className="strip-divider"/><div className="strip-item"><small>COHORT FEE</small><b>₦10,000 <span className="old-price">₦15,000</span></b></div><a href={applyPath} className="strip-link">Save my place <Arrow /></a></div></section>
+      <section className="cohort-strip"><div className="container strip-inner"><div className="strip-date"><span className="calendar-icon">▦</span><span><small>NEXT COHORT STARTS</small><b>{cohortStart}</b></span></div><div className="strip-divider"/><div className="strip-item"><small>PROGRAMME</small><b>4 weekends · Friday–Sunday · 8pm</b></div><div className="strip-divider"/><div className="strip-item"><small>COHORT FEE</small><b>{cohortFee}</b></div><a href={applyPath} className="strip-link">Save my place <Arrow /></a></div></section>
 
       <section className="global-work-section" aria-labelledby="global-work-title">
         <div className="container global-work-layout">
@@ -140,7 +322,7 @@ function App() {
       </section>
 
       <section className="section courses-section" id="courses"><div className="container"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR SPECIALISATION</div><h2>Choose your path.<br/><em>Learn by doing.</em></h2></div><p>Choose one area to focus on, then put your learning into practice through assignments, projects and mentorship.</p></div>
-        <div className="course-grid">{courses.map(course => <article className="course-card" key={course.number}><div className="course-top"><span>{course.number}</span><span className="course-arrow">↗</span></div><h3>{course.title}</h3><p>{course.detail}</p><a href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, I am interested in ' + course.title + '. Please share details about the 10 January 2027 cohort.')} target="_blank" rel="noreferrer">Ask about this course <Arrow /></a></article>)}</div>
+        <div className="course-grid">{courses.map(course => <article className="course-card" key={course.number}><div className="course-top"><span>{course.number}</span><span className="course-arrow">↗</span></div><h3>{course.title}</h3><p>{course.detail}</p><a href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, I am interested in ' + course.title + '. Please share details about the ' + cohortStart + ' cohort.')} target="_blank" rel="noreferrer">Ask about this course <Arrow /></a></article>)}</div>
         <div className="toolkit"><span className="toolkit-label">ALSO EXPLORE</span><span>Lead Generation</span><i/><span>CRM tools</span><i/><span>Remote Work Mastery</span></div>
       </div></section>
 
@@ -153,19 +335,19 @@ function App() {
 
       <section className="section outcome-section"><div className="container outcome-layout"><div className="outcome-label"><div className="eyebrow"><span className="eyebrow-line"/> LEARNER PROGRESS</div><h2>Skills can open <em>new doors.</em></h2><p>Practical learning is meant to travel beyond the classroom.</p></div><article className="story-card"><p>A VA-RISE learner shared that a friend at a company recommended them to train its customer service team on CRM tools.</p><div className="story-foot"><span className="anonymous-avatar">VA</span><span><b>VA-RISE learner</b><small>Name withheld at learner’s request</small></span><span className="story-tag">A SKILL IN ACTION</span></div><small className="story-context">Shared anonymously with permission; identifying details omitted.</small></article></div></section>
 
-      <section className="section invest-section" id="investment"><div className="container investment-layout"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR NEXT STEP</div><h2>Invest in skills<br/>you can <em>put to work.</em></h2><p>The flyer lists the next cohort fee at ₦10,000. Instalmental payment is available — contact the academy for the current options and registration details.</p><div className="scholarship-card"><span className="scholarship-star">✳</span><div><b>Full scholarship opportunities</b><p>Two learners per cohort: a woman living with diabetes (proof required) and a single mother of at least two children. Reach out to ask about applying.</p></div></div></div>
-        <div className="price-card"><div className="price-label">JANUARY 2027 COHORT</div><div className="price-row"><strong>₦10,000</strong><del>₦15,000</del></div><p className="price-sub">Four weeks of focused training</p><ul><li>Choose one course specialisation</li><li>Online learning or in-person in Akure</li><li>5+ assignments and practical projects</li><li>Recorded sessions and certificate</li><li>Instalmental payment option</li></ul><a className="button button-green price-button" href={applyPath}>Apply for the cohort <Arrow /></a><small>Confirm availability and payment information with the academy.</small></div>
+      <section className="section invest-section" id="investment"><div className="container investment-layout"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR NEXT STEP</div><h2>Invest in skills<br/>you can <em>put to work.</em></h2><p>Tuition for the next cohort is {cohortFee}. Instalment options may be available — complete the form to continue to payment and contact the academy for the current options.</p><div className="scholarship-card"><span className="scholarship-star">✳</span><div><b>Full scholarship opportunities</b><p>Two learners per cohort: a woman living with diabetes (proof required) and a single mother of at least two children. Reach out to ask about applying.</p></div></div></div>
+        <div className="price-card"><div className="price-label">JANUARY 2027 COHORT</div><div className="price-row"><strong>{cohortFee}</strong></div><p className="price-sub">Four weeks of focused training</p><ul><li>Choose one course specialisation</li><li>Online learning or in-person in Akure</li><li>5+ assignments and practical projects</li><li>Recorded sessions and certificate</li><li>Ask about instalment options</li></ul><a className="button button-green price-button" href={applyPath}>Apply for the cohort <Arrow /></a><small>Continue to the payment page after submitting your form.</small></div>
       </div></section>
 
       <section className="section speaking-section"><div className="container speaking-layout"><div><div className="eyebrow eyebrow-light"><span className="eyebrow-line"/> FOR ORGANISATIONS</div><h2>Bring future-of-work skills to your community.</h2><p>Jesufemi is available to speak and teach at churches, schools, workplaces, community programmes and social gatherings — in person or virtually. Sessions can be tailored to your audience.</p></div><div className="speaking-topics"><h3>Speaking topics include</h3><ul><li>Building professional identity and positioning</li><li>Personal branding for the world of work</li><li>Understanding remote work and in-demand skills</li><li>Finding global opportunities and becoming job-ready</li><li>Using digital tools and AI for career growth</li><li>Turning skills into income and opportunity</li></ul><a href={'mailto:' + speakingEmail + '?subject=' + encodeURIComponent('Speaking invitation for Jesufemi Ogundare')} className="plain-link light-link">Invite Jesufemi to your event <Arrow /></a></div></div></section>
 
       <section className="section faq-section"><div className="container faq-layout"><div><div className="eyebrow"><span className="eyebrow-line"/> GOOD TO KNOW</div><h2>Questions people ask.</h2><p>Need more details? The academy can help with the timetable, payment plan and registration.</p><a className="plain-link" href={'mailto:' + academyEmail}>Email the academy <Arrow /></a></div><div className="faq-list">{faqs.map(([question,answer],i)=><article className={'faq-item ' + (openFaq===i?'is-open':'')} key={question}><button className="faq-question" aria-expanded={openFaq===i} onClick={()=>setOpenFaq(openFaq===i?null:i)}><span>{question}</span><span className="faq-plus">+</span></button>{openFaq===i&&<p className="faq-answer">{answer}</p>}</article>)}</div></div></section>
 
-      <section className="final-cta"><div className="container final-inner"><div className="final-copy"><span className="final-kicker">COHORT STARTS 10 JANUARY 2027</span><h2>Your next opportunity<br/>could start <em>with one skill.</em></h2><p>Take the first step. Ask us about the course, cohort and payment plan.</p></div><div className="final-actions"><a className="button button-lime" href={whatsapp} target="_blank" rel="noreferrer">Chat on WhatsApp <Arrow /></a><a href={'mailto:' + academyEmail} className="final-email">or email {academyEmail}</a></div></div></section>
+      <section className="final-cta"><div className="container final-inner"><div className="final-copy"><span className="final-kicker">COHORT STARTS {cohortStart.toUpperCase()}</span><h2>Your next opportunity<br/>could start <em>with one skill.</em></h2><p>Take the first step. Complete the form and continue to payment.</p></div><div className="final-actions"><a className="button button-lime" href={applyPath}>Join the cohort <Arrow /></a><a href={'mailto:' + academyEmail} className="final-email">or email {academyEmail}</a></div></div></section>
     </main>
 
     <footer className="footer"><div className="container footer-top"><Brand light/><div className="footer-contact"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp · +234 912 175 1214</a><a href={'mailto:' + academyEmail}>{academyEmail}</a><a href={'mailto:' + speakingEmail}>Speaking · {speakingEmail}</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} VA-RISE Africa Digital Academy</span><span>Learn with purpose. Grow with confidence.</span><a href="#home">Back to top ↑</a></div></footer>
-    <div className="mobile-bar"><div><b>₦10,000</b><small>Next cohort · 10 Jan</small></div><a href={applyPath}>Join the cohort <Arrow /></a></div>
+    <div className="mobile-bar"><div><b>{cohortFee}</b><small>Next cohort · 15 Jan</small></div><a href={applyPath}>Join the cohort <Arrow /></a></div>
   </>
 }
 

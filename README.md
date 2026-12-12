@@ -28,6 +28,6 @@ Connect this folder as the project root when creating the deployment. No server 
 
 ## Content notes
 
-- The cohort flyer lists a 10 January 2027 start and ₦10,000 fee (with ₦15,000 crossed out).
+- The next cohort starts 15 January 2027 and tuition is ₦20,000. Set `VITE_PAYSTACK_CHECKOUT_URL` to the academy's ₦20,000 Paystack checkout link in the Vercel project settings to enable direct checkout.
 - Three course specialisations are offered. Lead Generation, CRM and Remote Work Mastery are presented as additional skills covered, not separate tracks.
 - Learner story is paraphrased and anonymised from the shared WhatsApp screenshot, with identifying information omitted as requested in the screenshot.

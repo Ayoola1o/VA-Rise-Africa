@@ -1,0 +1,357 @@
+/* Responsive refinements for narrow phones and small tablets. */
+@media (min-width: 681px) and (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr .82fr;
+    gap: 22px;
+    padding-inline: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 49px);
+    letter-spacing: -2.3px;
+  }
+
+  .hero-visual {
+    height: clamp(370px, 56vw, 470px);
+  }
+
+  .section {
+    padding-block: 82px;
+  }
+
+  .coach-layout,
+  .outcome-layout,
+  .investment-layout,
+  .speaking-layout,
+  .faq-layout {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .site-header {
+    height: 64px;
+  }
+
+  .site-header .container {
+    width: calc(100% - 24px);
+  }
+
+  .nav-row {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .brand-name small {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-row nav .nav-cta {
+    min-height: 44px;
+    padding: 10px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .hero-grid {
+    padding-inline: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 48px);
+    letter-spacing: -2px;
+  }
+
+  .hero-lede {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .hero-actions .button,
+  .hero-actions .plain-link {
+    min-height: 44px;
+  }
+
+  .hero-facts {
+    gap: 8px 10px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .hero-visual {
+    height: clamp(300px, 92vw, 370px);
+  }
+
+  .hero-side-label {
+    right: 2px;
+    font-size: 8px;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+    letter-spacing: .4px;
+  }
+
+  .strip-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .strip-date {
+    grid-column: 1 / -1;
+  }
+
+  .strip-item b {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .strip-date small,
+  .strip-item small {
+    font-size: 9px;
+  }
+
+  .strip-date b {
+    font-size: 13px;
+  }
+
+  .strip-link {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+    min-height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .section {
+    padding-block: 58px;
+  }
+
+  .section-heading h2,
+  .section h2,
+  .faq-layout h2 {
+    font-size: clamp(32px, 9vw, 37px);
+    line-height: 1.15;
+  }
+
+  .section-heading > p,
+  .faq-layout > div:first-child > p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .course-card {
+    padding: 20px;
+  }
+
+  .course-card p,
+  .benefit-card p,
+  .coach-content p,
+  .investment-layout > div:first-child > p,
+  .speaking-layout > div:first-child > p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .course-card > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .toolkit {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .benefit-card {
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding-block: 18px;
+  }
+
+  .recording-note {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .coach-layout {
+    gap: 26px;
+  }
+
+  .coach-image-wrap {
+    height: clamp(300px, 100vw, 380px);
+  }
+
+  .coach-pill-row span {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  .story-card {
+    padding: 24px 20px;
+  }
+
+  .story-card > p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .price-card {
+    padding: 23px 20px;
+  }
+
+  .price-card li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .price-button,
+  .final-actions .button,
+  .coach-content > .button {
+    min-height: 48px;
+  }
+
+  .faq-question {
+    min-height: 54px;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .faq-plus {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .final-copy p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .footer-contact a,
+  .footer-bottom a {
+    font-size: 12px;
+  }
+
+  .mobile-bar {
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    min-height: 64px;
+  }
+
+  .mobile-bar small {
+    font-size: 10px;
+  }
+
+  .mobile-bar > a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .apply-page {
+    padding: 34px 0 48px;
+  }
+
+  .apply-intro h1 {
+    font-size: clamp(36px, 10vw, 42px);
+  }
+
+  .apply-intro > p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .apply-form {
+    padding: 22px 18px;
+  }
+
+  .apply-form label {
+    font-size: 13px;
+  }
+
+  .apply-form input,
+  .apply-form select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .apply-form > small {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .container {
+    width: calc(100% - 16px);
+  }
+
+  .brand-logo {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 11px;
+  }
+
+  .nav-row nav .nav-cta {
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  .hero-grid {
+    padding-inline: 12px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+  }
+
+  .mobile-bar > a {
+    padding-inline: 9px;
+    font-size: 10px;
+  }
+}

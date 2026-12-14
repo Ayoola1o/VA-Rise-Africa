@@ -213,6 +213,26 @@ function CoursesPage() {
   </>
 }
 
+function TestimonialCards() {
+  const testimonials = [
+    {
+      quote: 'I can tell that the rest of the class will be life transforming from the first class. I was educated and my mind is so determined to utilise all we will be taught as a tool for financial independence.',
+      name: 'Blessing Awojinmi',
+      initials: 'BA',
+    },
+    {
+      quote: 'The class was very transparent and practical. We genuinely appreciate all the knowledge, guidance, and support you gave us throughout the training.',
+      name: 'Matthew',
+      initials: 'M',
+    },
+  ]
+
+  return <div className="testimonial-grid">{testimonials.map(({quote,name,initials}) => <article className="story-card" key={name}>
+    <p>“{quote}”</p>
+    <div className="story-foot"><span className="anonymous-avatar">{initials}</span><span><b>{name}</b><small>VA-RISE learner · 2026 cohort</small></span><span className="story-tag">LEARNER STORY</span></div>
+  </article>)}</div>
+}
+
 function WhyPage() {
   return <>
     <SiteHeader />
@@ -227,8 +247,8 @@ function WhyPage() {
       </section>
       <section className="platform-story">
         <div className="container platform-story-layout">
-          <div><span className="eyebrow">LEARNER EXPERIENCE</span><h2>Learning that can travel beyond the classroom.</h2><p>We value practical work, personal support and progress learners can put into action.</p></div>
-          <article className="story-card"><p>A VA-RISE learner shared that a friend at a company recommended them to train its customer service team on CRM tools.</p><div className="story-foot"><span className="anonymous-avatar">VA</span><span><b>VA-RISE learner</b><small>Name withheld at learner’s request</small></span><span className="story-tag">A SKILL IN ACTION</span></div><small className="story-context">Shared anonymously with permission; identifying details omitted.</small></article>
+          <div><span className="eyebrow">LEARNER EXPERIENCE</span><h2>Hear it from our <em>learners.</em></h2><p>Real reflections from people who have experienced VA-RISE training.</p></div>
+          <TestimonialCards />
         </div>
       </section>
     </main>
@@ -333,7 +353,7 @@ function App() {
 
       <section className="section coach-section" id="coach"><div className="container coach-layout"><div className="coach-image-wrap"><img src="/images/jesufemi-ogundare.png" alt="Jesufemi Ogundare"/><div className="coach-photo-caption"><b>JESUFEMI OGUNDARE</b><span>FOUNDER · PROFESSIONAL CAREER COACH / TRAINER</span></div></div><div className="coach-content"><div className="eyebrow eyebrow-light"><span className="eyebrow-line"/> MEET YOUR COACH</div><h2>Guidance grounded in <em>doing the work.</em></h2><p className="coach-intro">Hello, I’m Jesufemi.</p><p>I’m a Project Manager and Growth Strategist for a US-based PropTech brand, and a Career Coach and founder at VA-RISE Africa. My work spans Executive Assistance, Digital Marketing, project management and growth strategy.</p><p>I built VA-RISE to help people move from learning skills to applying them with confidence — and pursuing opportunities in the changing world of work.</p><div className="coach-pill-row"><span>Project Manager</span><span>Growth Strategist</span><span>Career Coach</span></div><a className="button button-lime" href={'mailto:' + speakingEmail + '?subject=' + encodeURIComponent('Invite Jesufemi to speak')}>Invite Jesufemi to speak <Arrow /></a></div></div></section>
 
-      <section className="section outcome-section"><div className="container outcome-layout"><div className="outcome-label"><div className="eyebrow"><span className="eyebrow-line"/> LEARNER PROGRESS</div><h2>Skills can open <em>new doors.</em></h2><p>Practical learning is meant to travel beyond the classroom.</p></div><article className="story-card"><p>A VA-RISE learner shared that a friend at a company recommended them to train its customer service team on CRM tools.</p><div className="story-foot"><span className="anonymous-avatar">VA</span><span><b>VA-RISE learner</b><small>Name withheld at learner’s request</small></span><span className="story-tag">A SKILL IN ACTION</span></div><small className="story-context">Shared anonymously with permission; identifying details omitted.</small></article></div></section>
+      <section className="section outcome-section"><div className="container outcome-layout"><div className="outcome-label"><div className="eyebrow"><span className="eyebrow-line"/> LEARNER STORIES</div><h2>Hear it from our <em>learners.</em></h2><p>Real reflections from people who have experienced VA-RISE training.</p></div><TestimonialCards /></div></section>
 
       <section className="section invest-section" id="investment"><div className="container investment-layout"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR NEXT STEP</div><h2>Invest in skills<br/>you can <em>put to work.</em></h2><p>Tuition for the next cohort is {cohortFee}. Instalment options may be available — complete the form to continue to payment and contact the academy for the current options.</p><div className="scholarship-card"><span className="scholarship-star">✳</span><div><b>Full scholarship opportunities</b><p>Two learners per cohort: a woman living with diabetes (proof required) and a single mother of at least two children. Reach out to ask about applying.</p></div></div></div>
         <div className="price-card"><div className="price-label">JANUARY 2027 COHORT</div><div className="price-row"><strong>{cohortFee}</strong></div><p className="price-sub">Four weeks of focused training</p><ul><li>Choose one course specialisation</li><li>Online learning or in-person in Akure</li><li>5+ assignments and practical projects</li><li>Recorded sessions and certificate</li><li>Ask about instalment options</li></ul><a className="button button-green price-button" href={applyPath}>Apply for the cohort <Arrow /></a><small>Continue to the payment page after submitting your form.</small></div>

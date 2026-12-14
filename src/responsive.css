@@ -890,6 +890,35 @@
   font-size: 14px;
 }
 
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-self: stretch;
+}
+
+.testimonial-grid .story-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 25px 22px;
+}
+
+@media (max-width: 900px) {
+  .outcome-layout,
+  .platform-story-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 680px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .coach-page {
   padding: 85px 0;
   background: var(--green-dark);

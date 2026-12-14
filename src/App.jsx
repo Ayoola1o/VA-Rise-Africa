@@ -294,7 +294,7 @@ function App() {
           <div className="hero-actions"><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a><a className="plain-link" href="#courses">Explore the courses <span>↓</span></a></div>
           <div className="hero-facts"><span><b>4 weeks</b> · intensive</span><i /><span><b>{cohortFee}</b> · cohort fee</span><i /><span><b>Online + Akure</b></span></div>
         </div>
-        <div className="hero-visual"><div className="portrait-frame"><img src="/images/global-virtual-assistant.png" alt="Virtual assistant helping a customer through a headset" /></div><div className="hero-tag"><span className="tag-spark">✳</span><span>Practical learning.<br/><b>Real-world confidence.</b></span></div><div className="hero-side-label">YOUR REMOTE WORK JOURNEY STARTS HERE</div></div>
+        <div className="hero-visual"><div className="portrait-frame"><img src="/images/va-rise-hero.jpg" alt="Professional woman holding a laptop" /></div><div className="hero-tag"><span className="tag-spark">✳</span><span>Practical learning.<br/><b>Real-world confidence.</b></span></div><div className="hero-side-label">YOUR REMOTE WORK JOURNEY STARTS HERE</div></div>
       </div><div className="hero-bottom container"><span>LEARN WITH PURPOSE</span><span className="hero-bottom-line"/><span>GROW WITH CONFIDENCE</span><span className="hero-bottom-line"/><span>RISE INTO YOUR NEXT ROLE</span></div></section>
 
       <section className="cohort-strip"><div className="container strip-inner"><div className="strip-date"><span className="calendar-icon">▦</span><span><small>NEXT COHORT STARTS</small><b>{cohortStart}</b></span></div><div className="strip-divider"/><div className="strip-item"><small>PROGRAMME</small><b>4 weekends · Friday–Sunday · 8pm</b></div><div className="strip-divider"/><div className="strip-item"><small>COHORT FEE</small><b>{cohortFee}</b></div><a href={applyPath} className="strip-link">Save my place <Arrow /></a></div></section>
@@ -302,21 +302,21 @@ function App() {
       <section className="global-work-section" aria-labelledby="global-work-title">
         <div className="container global-work-layout">
           <div className="global-work-copy">
-            <div className="eyebrow"><span className="eyebrow-line"/> YOUR SKILLS CAN TRAVEL</div>
-            <h2 id="global-work-title">Why work with <em>international teams?</em></h2>
-            <p>Remote work can help you serve businesses beyond your local area, build cross-cultural experience and grow a portfolio that shows what you can do. Companies value dependable support, clear communication and practical skills wherever their team is based.</p>
+            <div className="eyebrow"><span className="eyebrow-line"/> YOUR NEXT OPPORTUNITY CAN BE GLOBAL</div>
+            <h2 id="global-work-title">Build skills for global work—and <em>more financial freedom.</em></h2>
+            <p>When you can solve real business problems remotely, your opportunities aren’t limited to your location. Learn in-demand VA and digital skills, show what you can do, and pursue work with local and international companies. It’s a practical step toward greater financial independence—built through skill, consistency and experience.</p>
             <div className="global-work-benefits">
-              <span><b>01</b> Reach more kinds of clients</span>
-              <span><b>02</b> Build experience across teams and time zones</span>
-              <span><b>03</b> Show your skills through real project work</span>
+              <span><b>01</b> Find opportunities beyond your local market</span>
+              <span><b>02</b> Offer practical services businesses need</span>
+              <span><b>03</b> Build toward more income choices and independence</span>
             </div>
           </div>
           <aside className="global-guide-card" aria-label="Free global virtual assistant starter guide">
-            <span className="global-guide-label">FREE STARTER GUIDE</span>
-            <h3>Take your first steps toward global work.</h3>
-            <p>A practical guide to choosing a service, building proof of your skills and introducing yourself to international companies.</p>
-            <a className="button button-green" href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, I would like the free guide to getting started as a virtual assistant with international companies.')} target="_blank" rel="noreferrer">Get the free guide on WhatsApp <Arrow /></a>
-            <small>Message the academy and we’ll share the guide with you.</small>
+            <span className="global-guide-label">YOUR FREE FIRST STEP</span>
+            <h3>Start building your global-work plan.</h3>
+            <p>Get a practical guide to choosing a service, proving your skills and introducing yourself to companies at home and abroad.</p>
+            <a className="button button-green" href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, please send me the free starter guide to building virtual assistant skills and pursuing local and international work.')} target="_blank" rel="noreferrer">Get my free starter guide <Arrow /></a>
+            <small>Message us on WhatsApp and we’ll share the guide with you.</small>
           </aside>
         </div>
       </section>

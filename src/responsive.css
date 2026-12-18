@@ -946,6 +946,99 @@
   margin-top: 8px;
 }
 
+.team-section {
+  padding: 82px 0 94px;
+  background: #f4f6f1;
+}
+
+.team-heading {
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+
+.team-heading h2 {
+  margin: 15px 0 10px;
+  color: #173127;
+  font: 800 clamp(32px, 4vw, 46px)/1.12 var(--display);
+  letter-spacing: -1.8px;
+}
+
+.team-heading h2 em {
+  color: #00a961;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.team-heading p {
+  max-width: 560px;
+  margin: 0;
+  color: #67746d;
+  font-size: 14px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.team-card {
+  overflow: hidden;
+  border: 1px solid #dfe6df;
+  background: #fff;
+}
+
+.team-portrait {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  background: #dcebe0;
+}
+
+.team-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.team-card-copy {
+  padding: 21px 20px 23px;
+}
+
+.team-role {
+  color: #16824e;
+  font: 800 9px var(--display);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.team-card h3 {
+  margin: 7px 0 9px;
+  color: #173127;
+  font: 800 19px/1.25 var(--display);
+}
+
+.team-card p {
+  min-height: 68px;
+  margin: 0 0 16px;
+  color: #67746d;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.team-card-copy > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #064c32;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.team-card-copy > a:hover { color: #00a961; }
+
 @media (min-width: 681px) and (max-width: 900px) {
   .nav-row nav {
     gap: 14px;
@@ -961,6 +1054,10 @@
 
   .catalog-card {
     padding: 21px;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .catalog-extra-inner {
@@ -1181,5 +1278,22 @@
 
   .coach-page .coach-content h1 {
     font-size: 38px;
+  }
+
+  .team-section {
+    padding: 52px 0 66px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .team-portrait {
+    height: 300px;
+  }
+
+  .team-card p {
+    min-height: 0;
   }
 }

@@ -19,6 +19,44 @@ const courses = [
   { number: '03', title: 'Project Management', detail: 'Coordinate people, plans and priorities to move projects forward.' },
 ]
 
+const teamMembers = [
+  {
+    name: 'Blessing Adesina',
+    role: 'Operations & Team Lead',
+    bio: 'Coordinates day-to-day operations and supports the team in delivering a smooth learning experience.',
+    image: '/images/blessing-adesina.png',
+    linkedin: 'https://www.linkedin.com/in/blessing-adesina-596139315',
+  },
+  {
+    name: 'Silverlyn Itsere',
+    role: 'Executive Assistant',
+    bio: 'Supports executive coordination, communication and the administrative details that keep work moving.',
+    image: '/images/silverlyn-itsere.png',
+    linkedin: 'https://www.linkedin.com/in/silverlyn-itsere-446359426',
+  },
+  {
+    name: 'Eniola Ige',
+    role: 'Social Media Manager',
+    bio: 'Helps VA-RISE share useful updates and connect with learners and the wider digital skills community.',
+    image: '/images/eniola-ige.png',
+    linkedin: 'https://www.linkedin.com/in/ibukun-eniola-6450b7398',
+  },
+  {
+    name: 'Fred Blossom',
+    role: 'Community Manager 1',
+    bio: 'Helps learners stay connected, find the information they need and take part in the VA-RISE community.',
+    image: '/images/fred-blossom.png',
+    linkedin: 'https://www.linkedin.com/in/blossom-fred',
+  },
+  {
+    name: 'Chidera Chidebelu',
+    role: 'Community Manager 2',
+    bio: 'Supports learner communication and helps create a welcoming, organized community experience.',
+    image: '/images/chidera-chidebelu.png',
+    linkedin: 'https://www.linkedin.com/in/chidera-chidebelu-086740382',
+  },
+]
+
 const benefits = [
   ['01', 'Learn online or in person', 'Join online from anywhere or arrange a physical class in Akure, Ondo State.'],
   ['02', 'Four weekends of practical training', 'Learn Friday to Sunday at 8pm, designed to fit around your week.'],
@@ -287,7 +325,16 @@ function CoachPage() {
     <main className="directory-page coach-page">
       <section className="container coach-layout">
         <div className="coach-image-wrap"><img src="/images/jesufemi-ogundare.png" alt="Jesufemi Ogundare, founder of VA-RISE Africa"/><div className="coach-photo-caption"><b>JESUFEMI OGUNDARE</b><span>FOUNDER · PROFESSIONAL CAREER COACH / TRAINER</span></div></div>
-        <div className="coach-content"><div className="eyebrow"><span className="eyebrow-line"/> MEET THE FOUNDER</div><h1>Guidance grounded in <em>doing the work.</em></h1><p className="coach-intro">Hello, I’m Jesufemi.</p><p>I’m a Project Manager and Growth Strategist for a US-based PropTech brand, and a Career Coach and founder at VA-RISE Africa. My work spans Executive Assistance, Digital Marketing, project management and growth strategy.</p><p>I built VA-RISE to help people move from learning skills to applying them with confidence — and pursuing opportunities in the changing world of work.</p><div className="coach-pill-row"><span>Project Manager</span><span>Growth Strategist</span><span>Career Coach</span></div><a className="button button-green" href={'mailto:' + speakingEmail + '?subject=' + encodeURIComponent('Invite Jesufemi to speak')}>Invite Jesufemi to speak <Arrow /></a></div>
+        <div className="coach-content"><div className="eyebrow"><span className="eyebrow-line"/> MEET YOUR COACHES</div><h1>Meet the people behind <em>VA-RISE Africa.</em></h1><p className="coach-intro">Jesufemi Ogundare · Founder &amp; Lead Coach</p><p>I’m a Project Manager and Growth Strategist for a US-based PropTech brand, and a Career Coach and founder at VA-RISE Africa. My work spans Executive Assistance, Digital Marketing, project management and growth strategy.</p><p>I built VA-RISE to help people move from learning skills to applying them with confidence — and pursuing opportunities in the changing world of work.</p><div className="coach-pill-row"><span>Project Manager</span><span>Growth Strategist</span><span>Career Coach</span></div><a className="button button-green" href={'mailto:' + speakingEmail + '?subject=' + encodeURIComponent('Invite Jesufemi to speak')}>Invite Jesufemi to speak <Arrow /></a></div>
+      </section>
+      <section className="team-section" aria-labelledby="team-heading">
+        <div className="container">
+          <div className="team-heading"><div className="eyebrow"><span className="eyebrow-line"/> OUR TEAM</div><h2 id="team-heading">A team here to <em>support your rise.</em></h2><p>Meet the people who help deliver the VA-RISE learning and community experience.</p></div>
+          <div className="team-grid">{teamMembers.map((member) => <article className="team-card" key={member.name}>
+            <div className="team-portrait"><img src={member.image} alt={`${member.name}, ${member.role}`} loading="lazy" decoding="async" /></div>
+            <div className="team-card-copy"><div className="team-role">{member.role}</div><h3>{member.name}</h3><p>{member.bio}</p><a href={member.linkedin} target="_blank" rel="noopener noreferrer">View LinkedIn profile <Arrow /></a></div>
+          </article>)}</div>
+        </div>
       </section>
     </main>
     <SimpleFooter />

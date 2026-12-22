@@ -9,6 +9,17 @@ npm install
 npm run dev
 ```
 
+The local app uses Node's built-in SQLite database at `data/va-rise-local.sqlite`. The first local run seeds the three current courses. Open `/admin` to edit course content and coach assignments or review cohort enquiries. Local admin sign-in defaults to `admin` / `admin`; change `LOCAL_ADMIN_PASSWORD` in `.env.local` before exposing the development server to another device. The local API and database are for development only and are not included in the static deployment. Applicants and course edits saved locally do not sync to the public site.
+
+For local admin configuration, copy `.env.example` to `.env.local` and set a private password:
+
+```env
+LOCAL_ADMIN_USERNAME=admin
+LOCAL_ADMIN_PASSWORD=change-this-password
+```
+
+Learner applications submitted while the local app is running are saved to the local CRM database. Existing static deployments continue to use their built-in course data until a hosted database and API are added.
+
 ## Build and preview
 
 ```sh

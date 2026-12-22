@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { defaultCourses, courseDuration } from './course-data.js'
+import AdminPage from './AdminPage.jsx'
 
 const whatsapp = 'https://wa.me/2349121751214'
 const academyEmail = 'variseafrica@gmail.com'
@@ -13,18 +15,12 @@ const cohortStart = '15 January 2027'
 const cohortFee = '₦20,000'
 const paystackCheckoutUrl = import.meta.env.VITE_PAYSTACK_CHECKOUT_URL || ''
 
-const courses = [
-  { number: '01', title: 'Executive & Administrative Assistance', detail: 'Help leaders and teams stay organised, prepared and one step ahead.' },
-  { number: '02', title: 'Customer Support', detail: 'Deliver thoughtful customer experiences and solve problems with confidence.' },
-  { number: '03', title: 'Project Management', detail: 'Coordinate people, plans and priorities to move projects forward.' },
-]
-
 const teamMembers = [
   {
     name: 'Blessing Adesina',
     role: 'Operations & Team Lead',
     bio: 'Coordinates day-to-day operations and supports the team in delivering a smooth learning experience.',
-    image: '/images/blessing-adesina.png',
+    image: '/images/blessing-adesina.jpg',
     linkedin: 'https://www.linkedin.com/in/blessing-adesina-596139315',
   },
   {
@@ -38,21 +34,21 @@ const teamMembers = [
     name: 'Eniola Ige',
     role: 'Social Media Manager',
     bio: 'Helps VA-RISE share useful updates and connect with learners and the wider digital skills community.',
-    image: '/images/eniola-ige.png',
+    image: '/images/eniola-ige.jpg',
     linkedin: 'https://www.linkedin.com/in/ibukun-eniola-6450b7398',
   },
   {
     name: 'Fred Blossom',
     role: 'Community Manager 1',
     bio: 'Helps learners stay connected, find the information they need and take part in the VA-RISE community.',
-    image: '/images/fred-blossom.png',
+    image: '/images/fred-blossom.jpg',
     linkedin: 'https://www.linkedin.com/in/blossom-fred',
   },
   {
     name: 'Chidera Chidebelu',
     role: 'Community Manager 2',
     bio: 'Supports learner communication and helps create a welcoming, organized community experience.',
-    image: '/images/chidera-chidebelu.png',
+    image: '/images/chidera-chidebelu.jpg',
     linkedin: 'https://www.linkedin.com/in/chidera-chidebelu-086740382',
   },
 ]
@@ -107,16 +103,32 @@ function SiteHeader({ compact = false }) {
   </div></header>
 }
 
-function ApplyPage() {
+function ApplyPage({ courses }) {
   const requestedCourse = new URLSearchParams(window.location.search).get('course')
   const selectedCourse = courses.some(course => course.title === requestedCourse) ? requestedCourse : ''
+  const [submitError, setSubmitError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+    setSubmitError('')
+    setSubmitting(true)
     const formData = new FormData(event.currentTarget)
     const application = Object.fromEntries(formData.entries())
-    sessionStorage.setItem('vaRiseApplication', JSON.stringify(application))
-    window.location.assign(paymentPath)
+    try {
+      const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(application) })
+      if (response.status !== 404) {
+        const result = await response.json()
+        if (!response.ok) throw new Error(result.error || 'Could not save your registration. Please try again.')
+      }
+      sessionStorage.setItem('vaRiseApplication', JSON.stringify(application))
+      const course = courses.find(item => item.title === application.course)
+      window.location.assign(`${paymentPath}${course ? `?course=${course.slug}` : ''}`)
+    } catch (error) {
+      setSubmitError(error.message || 'Could not save your registration. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return <>
@@ -150,7 +162,8 @@ function ApplyPage() {
             <option value="" disabled>Select a learning format</option>
             <option>Online</option><option>In person in Akure</option><option>Not sure yet</option>
           </select>
-          <button className="button button-green apply-submit" type="submit">Continue to payment <Arrow /></button>
+          {submitError && <p className="form-error" role="alert">{submitError}</p>}
+          <button className="button button-green apply-submit" type="submit" disabled={submitting}>{submitting ? 'Saving your registration…' : 'Continue to payment'} {!submitting && <Arrow />}</button>
           <small>Your details are kept in this browser for the next step. You can choose to send them to the academy on WhatsApp from the payment page.</small>
         </form>
       </div>
@@ -159,7 +172,9 @@ function ApplyPage() {
   </>
 }
 
-function PaymentPage() {
+function PaymentPage({ courses }) {
+  const requestedSlug = new URLSearchParams(window.location.search).get('course')
+  const requestedCourse = courses.find(course => course.slug === requestedSlug)
   let application = null
   try {
     application = JSON.parse(sessionStorage.getItem('vaRiseApplication') || 'null')
@@ -187,11 +202,11 @@ function PaymentPage() {
       <div className="payment-layout container">
         <section className="payment-intro">
           <div className="eyebrow"><span className="eyebrow-line"/> REGISTRATION · {cohortStart.toUpperCase()}</div>
-          <h1>{application?.name ? `Thanks, ${application.name.split(' ')[0]}.` : 'Complete your application first.'}</h1>
-          <p>{application ? 'Your form is ready. Review the cohort details and continue to the Paystack checkout link from VA-RISE Africa.' : 'The cohort fee is shown below. Complete the short lead form to select your course and continue with registration.'}</p>
+          <h1>{application?.name ? `Thanks, ${application.name.split(' ')[0]}.` : requestedCourse ? 'Your course is selected.' : 'Complete your application first.'}</h1>
+          <p>{application ? 'Your form is ready. Review the cohort details and continue to the Paystack checkout link from VA-RISE Africa.' : requestedCourse ? 'Complete the short registration form to confirm your place and continue with payment.' : 'The cohort fee is shown below. Complete the short lead form to select your course and continue with registration.'}</p>
           <div className="payment-summary">
             <div><span>Next cohort</span><b>{cohortStart}</b></div>
-            <div><span>Selected course</span><b>{application?.course || 'Choose during application'}</b></div>
+            <div><span>Selected course</span><b>{application?.course || requestedCourse?.title || 'Choose during application'}</b></div>
             <div><span>Attendance</span><b>{application?.format || 'Online or in person in Akure'}</b></div>
             <div className="payment-total"><span>Total tuition</span><b>{cohortFee}</b></div>
           </div>
@@ -200,12 +215,73 @@ function PaymentPage() {
           <span className="global-guide-label">COHORT PAYMENT</span>
           <h2>Complete your cohort payment</h2>
           <p>Use the Paystack checkout link supplied by VA-RISE Africa. Your registration details can be sent with your request so the team can match your payment to your application.</p>
-          {!application ? <a className="button button-green payment-button" href={applyPath}>Complete the cohort form <Arrow /></a> : paystackCheckoutUrl ? <a className="button button-green payment-button" href={paystackCheckoutUrl}>Pay {cohortFee} with Paystack <Arrow /></a> : <a className="button button-green payment-button" href={whatsappPaymentUrl} target="_blank" rel="noreferrer">Request your Paystack link <Arrow /></a>}
-          <small>{!application ? 'Your application details will be carried to this page after you submit the form.' : paystackCheckoutUrl ? 'You will be redirected to Paystack to complete payment.' : 'The Paystack link is not connected yet. This opens WhatsApp with your form details so you can request it from the academy.'}</small>
+          {!application ? <a className="button button-green payment-button" href={`${applyPath}${requestedCourse ? `?course=${encodeURIComponent(requestedCourse.title)}` : ''}`}>Complete the cohort form <Arrow /></a> : paystackCheckoutUrl ? <a className="button button-green payment-button" href={paystackCheckoutUrl}>Pay {cohortFee} with Paystack <Arrow /></a> : <a className="button button-green payment-button" href={whatsappPaymentUrl} target="_blank" rel="noreferrer">Request your Paystack link <Arrow /></a>}
+          <small>{!application ? 'Your course selection will be carried into the registration form.' : paystackCheckoutUrl ? 'You will be redirected to Paystack to complete payment.' : 'The Paystack link is not connected yet. This opens WhatsApp with your form details so you can request it from the academy.'}</small>
         </section>
       </div>
     </main>
     <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} VA-RISE Africa Digital Academy</span><a href={'mailto:' + academyEmail}>Contact the academy</a></div></footer>
+  </>
+}
+
+function CourseDetailPage({ course }) {
+  return <>
+    <SiteHeader compact />
+    <main className="course-detail-page">
+      <section className="course-detail-hero">
+        <div className="container course-detail-hero-inner">
+          <div>
+            <a className="course-back-link" href={coursesPath}>← All courses</a>
+            <div className="eyebrow"><span className="eyebrow-line"/> COURSE {course.number} · NEXT COHORT {cohortStart.toUpperCase()}</div>
+            <h1>{course.title}</h1>
+            <p>{course.detail} Build practical skills through guided lessons, weekly assignments and a final project you can show to prospective clients or employers.</p>
+            <div className="course-detail-meta"><span><b>Duration</b>{courseDuration}</span><span><b>Format</b>Online or in person in Akure</span><span><b>Tuition</b>{cohortFee}</span></div>
+          </div>
+          <aside className="course-enroll-card">
+            <span className="global-guide-label">JANUARY 2027 COHORT</span>
+            {course.image && <img className="course-detail-image" src={course.image} alt={`${course.title} course`} />}
+            <h2>Ready to get started?</h2>
+            <p>Join the next four-weekend cohort. Class recordings are provided, and you’ll complete practical assignments as you learn.</p>
+            <a className="button button-green course-payment-button" href={`${paymentPath}?course=${course.slug}`}>Continue to payment <Arrow /></a>
+            <small>Payment and registration details are confirmed with the VA-RISE team.</small>
+          </aside>
+        </div>
+      </section>
+      <section className="container course-detail-content">
+        <div className="course-detail-main">
+          <section aria-labelledby="course-expect-heading">
+            <span className="eyebrow">WHAT TO EXPECT</span>
+            <h2 id="course-expect-heading">A practical course with work to show.</h2>
+            <p>Classes run Friday to Sunday at 8pm over four weekends. Expect demonstrations, guided practice, assignments and feedback. You’ll work toward a practical capstone project and can revisit emailed class recordings after each session.</p>
+          </section>
+          <section aria-labelledby="course-modules-heading">
+            <span className="eyebrow">COURSE OUTLINE</span>
+            <h2 id="course-modules-heading">What you’ll cover</h2>
+            <ol className="course-module-list">{course.modules.map((module, index) => <li key={module}><span>{String(index + 1).padStart(2, '0')}</span><p>{module}</p></li>)}</ol>
+          </section>
+          <section aria-labelledby="course-outcomes-heading">
+            <span className="eyebrow">BY THE END</span>
+            <h2 id="course-outcomes-heading">Skills you can put to work</h2>
+            <ul className="course-outcome-list">{course.outcomes.map(outcome => <li key={outcome}>{outcome}</li>)}</ul>
+          </section>
+        </div>
+        <aside className="course-coach-card" aria-label="Assigned course coach">
+          <span className="eyebrow">YOUR ASSIGNED COACH</span>
+          {course.coach ? <>
+            <img src={course.coach.image} alt={course.coach.name} />
+            <h2>{course.coach.name}</h2>
+            <p>{course.coach.role}</p>
+          </> : <>
+            <div className="course-coach-empty" aria-hidden="true">VA</div>
+            <h2>Coach assignment coming soon</h2>
+            <p>The VA-RISE team will confirm your coach for this specialisation.</p>
+          </>}
+          <a href={coachPath}>Meet the VA-RISE team <Arrow /></a>
+        </aside>
+      </section>
+      <section className="course-detail-footer-cta"><div className="container"><div><span className="final-kicker">COHORT STARTS {cohortStart.toUpperCase()}</span><h2>Take your next step in {course.title}.</h2></div><a className="button button-lime course-payment-button" href={`${paymentPath}?course=${course.slug}`}>Continue to payment <Arrow /></a></div></section>
+    </main>
+    <SimpleFooter />
   </>
 }
 
@@ -219,7 +295,7 @@ function SimpleFooter() {
   return <footer className="footer"><div className="container footer-top"><Brand light/><div className="footer-contact"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp · +234 912 175 1214</a><a href={'mailto:' + academyEmail}>{academyEmail}</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} VA-RISE Africa Digital Academy</span><a href="/#home">Back to home ↑</a></div></footer>
 }
 
-function CoursesPage() {
+function CoursesPage({ courses }) {
   return <>
     <SiteHeader />
     <main className="directory-page">
@@ -232,10 +308,11 @@ function CoursesPage() {
         <div className="catalog-section-heading"><span className="eyebrow">COHORT SPECIALISATIONS</span><h2 id="specialisations-heading">Choose one course for the cohort.</h2></div>
         <div className="catalog-grid">
           {courses.map(course => <article className="catalog-card" key={course.number}>
+            <div className="course-card-image">{course.image ? <img src={course.image} alt={`${course.title} course`} loading="lazy" decoding="async" /> : <span>{course.number}</span>}</div>
             <span className="catalog-number">{course.number} · SPECIALISATION</span>
             <h3>{course.title}</h3>
             <p>{course.detail}</p>
-            <a className="catalog-link" href={`${applyPath}?course=${encodeURIComponent(course.title)}`}>Apply for this course <Arrow /></a>
+            <a className="button button-green catalog-enroll-button" href={`${coursesPath}/${course.slug}`}>Enroll now <Arrow /></a>
           </article>)}
         </div>
       </section>
@@ -343,10 +420,20 @@ function CoachPage() {
 
 function App() {
   const [openFaq, setOpenFaq] = useState(null)
+  const [courses, setCourses] = useState(defaultCourses)
+  useEffect(() => {
+    fetch('/api/courses').then(response => response.ok ? response.json() : Promise.reject())
+      .then(items => Array.isArray(items) && items.length && setCourses(items))
+      .catch(() => {})
+  }, [])
   const path = window.location.pathname.replace(/\/$/, '') || '/'
-  if (path === applyPath) return <ApplyPage />
-  if (path === paymentPath) return <PaymentPage />
-  if (path === coursesPath) return <CoursesPage />
+  const detailSlug = path.startsWith(`${coursesPath}/`) ? path.slice(coursesPath.length + 1) : ''
+  const detailCourse = courses.find(course => course.slug === detailSlug)
+  if (detailCourse) return <CourseDetailPage course={detailCourse} />
+  if (path === '/admin') return <AdminPage coaches={[{ name: 'Jesufemi Ogundare', role: 'Founder · Project Manager / Career Coach', image: '/images/jesufemi-ogundare-founder.jpg' }, ...teamMembers]} />
+  if (path === applyPath) return <ApplyPage courses={courses} />
+  if (path === paymentPath) return <PaymentPage courses={courses} />
+  if (path === coursesPath) return <CoursesPage courses={courses} />
   if (path === whyPath) return <WhyPage />
   if (path === productsPath) return <DigitalProductsPage />
   if (path === coachPath) return <CoachPage />
@@ -358,8 +445,6 @@ function App() {
         <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> NEXT COHORT · {cohortStart.toUpperCase()}</div>
           <h1>Become a skilled, confident &amp; <em>job-ready</em> Virtual Assistant.</h1>
           <p className="hero-lede">Build high-demand digital skills and practical experience in four weekends. Learn from home, grow your confidence and get ready to pursue remote opportunities.</p>
-          <div className="hero-actions"><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a><a className="plain-link" href="#courses">Explore the courses <span>↓</span></a></div>
-          <div className="hero-facts"><span><b>4 weeks</b> · intensive</span><i /><span><b>{cohortFee}</b> · cohort fee</span><i /><span><b>Online + Akure</b></span></div>
         </div>
         <div className="hero-visual"><div className="portrait-frame"><img src="/images/va-rise-hero.jpg" alt="Professional woman holding a laptop" /></div><div className="hero-tag"><span className="tag-spark">✳</span><span>Practical learning.<br/><b>Real-world confidence.</b></span></div><div className="hero-side-label">YOUR REMOTE WORK JOURNEY STARTS HERE</div></div>
       </div><div className="hero-bottom container"><span>LEARN WITH PURPOSE</span><span className="hero-bottom-line"/><span>GROW WITH CONFIDENCE</span><span className="hero-bottom-line"/><span>RISE INTO YOUR NEXT ROLE</span></div></section>
@@ -394,7 +479,7 @@ function App() {
       </div></section>
 
       <section className="section courses-section" id="courses"><div className="container"><div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR SPECIALISATION</div><h2>Choose your path.<br/><em>Learn by doing.</em></h2></div><p>Choose one area to focus on, then put your learning into practice through assignments, projects and mentorship.</p></div>
-        <div className="course-grid">{courses.map(course => <article className="course-card" key={course.number}><div className="course-top"><span>{course.number}</span><span className="course-arrow">↗</span></div><h3>{course.title}</h3><p>{course.detail}</p><a href={whatsapp + '?text=' + encodeURIComponent('Hello VA-RISE Africa, I am interested in ' + course.title + '. Please share details about the ' + cohortStart + ' cohort.')} target="_blank" rel="noreferrer">Ask about this course <Arrow /></a></article>)}</div>
+        <div className="course-grid">{courses.map(course => <article className="course-card" key={course.number}><div className="course-card-image">{course.image ? <img src={course.image} alt={`${course.title} course`} loading="lazy" decoding="async" /> : <span>{course.number}</span>}</div><div className="course-card-content"><div className="course-top"><span>{course.number}</span><span className="course-arrow">↗</span></div><h3>{course.title}</h3><p>{course.detail}</p><a className="button button-green course-enroll-button" href={`${coursesPath}/${course.slug}`}>Enroll now <Arrow /></a></div></article>)}</div>
         <div className="toolkit"><span className="toolkit-label">ALSO EXPLORE</span><span>Lead Generation</span><i/><span>CRM tools</span><i/><span>Remote Work Mastery</span></div>
       </div></section>
 

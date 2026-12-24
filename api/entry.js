@@ -97,7 +97,9 @@ export default async function handler(req, res) {
     if (!process.env.DATABASE_URL) return reply(res, 503, { error: 'The hosted database is not connected. Add DATABASE_URL to the Vercel project environment.' })
     const sql = neon(process.env.DATABASE_URL)
     await ensureSchema(sql)
-    const route = new URL(req.url, 'https://localhost').pathname.replace(/^\/api/, '').replace(/\/$/, '') || '/'
+    const requestUrl = new URL(req.url, 'https://localhost')
+    const routedPath = requestUrl.searchParams.get('path')
+    const route = (routedPath !== null ? `/${routedPath}` : requestUrl.pathname.replace(/^\/api(?:\/entry)?/, '')).replace(/\/$/, '') || '/'
 
     if (req.method === 'GET' && route === '/courses') {
       const rows = await sql`SELECT * FROM courses WHERE active=true ORDER BY number, title`

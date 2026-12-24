@@ -29,13 +29,13 @@ npm run preview
 
 ## Deployment
 
-This is a static Vite app and can be deployed to Vercel, Netlify or Render Static Sites.
+The public site is built with Vite. Local development uses a SQLite API; Vercel uses the serverless API in `api/` with Neon Postgres.
 
 - Build command: `npm run build`
 - Output directory: `dist`
 - Install command: `npm install`
 
-Connect this folder as the project root when creating the deployment. No server environment variables are required. The `public` folder contains the coach portrait and academy cohort flyer.
+Connect this folder as the project root. In Vercel, set `DATABASE_URL` to the Neon pooled connection string and set `LOCAL_ADMIN_USERNAME`, `LOCAL_ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` for production, preview and development. The first API request creates the database tables and seeds the initial course and coach records. Never use the example environment values in production. Course image uploads in Vercel are stored in Neon; local course images are saved under `public/images/courses/`.
 
 ## Content notes
 

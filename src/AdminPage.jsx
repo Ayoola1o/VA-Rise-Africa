@@ -23,6 +23,8 @@ export default function AdminPage() {
 
   async function api(path, options = {}) {
     const response = await fetch(`/api${path}`, { credentials: 'same-origin', ...options })
+    const contentType = response.headers.get('content-type') || ''
+    if (!contentType.includes('application/json')) throw new Error(`Admin API unavailable (HTTP ${response.status}). Redeploy the Vercel project with its API functions enabled.`)
     const data = await response.json()
     if (!response.ok) throw new Error(data.error || 'Request failed')
     return data
